@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seismic Warning Monitor</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+</head>
+
+<body>
+    
+    <div class="app">
+        
+        <header>
+            
+            <span class="material-icons logo">monitor_heart</span>
+            
+            <div>
+                <h1>Seismic Warning Monitor</h1>
+                <p>v1.0 Arduino Device</p>
+            </div>
+            
+        </header>
+        <!-- ALERT NOTIFICATION -->
+            <div id="alertBanner" class="alert-banner hidden">
+            <span class="material-icons">warning</span>
+            <strong>SEISMIC ALERT DETECTED</strong>
+            <span>Strong vibration detected</span>
+            </div>
+        
+        
+        <!-- STATUS -->
+<div class="card status-card">
+
+<p class="section-title">CURRENT STATUS</p>
+
+<div id="statusIcon" class="status-icon safe">
+<span class="material-icons">shield</span>
+</div>
+
+<h2 id="statusText">SAFE</h2>
+
+<p id="statusDesc">No seismic activity detected</p>
+
+<div class="live">
+<span class="dot"></span> Live Monitoring
+</div>
+
+</div>
+
+
+<!-- DEVICE STATUS -->
+<div class="card">
+
+<p class="section-title">DEVICE STATUS</p>
+
+<div class="device-row">
+<span class="material-icons">phone_android</span>
+<p>Device</p>
+<span class="green">Connected</span>
+</div>
+
+<div class="device-row">
+<span class="material-icons">power_settings_new</span>
+<p>System</p>
+<span class="green">Active</span>
+</div>
+
+<div class="device-row">
+<span class="material-icons">sensors</span>
+<p>Sensitivity</p>
+<span id="sensitivityValue">25%</span>
+</div>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+
+<!-- EVENT STATISTICS -->
+<div class="card">
+
+<p class="section-title">EVENT STATISTICS</p>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3 id="totalEvents">0</h3>
+<p>Total Today</p>
+</div>
+
+<div class="stat-box">
+<h3 id="vibrationEvents">0</h3>
+<p>Vibrations</p>
+</div>
+
+<div class="stat-box">
+<h3 id="alertEvents">0</h3>
+<p>Alerts</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LAST DETECTED ACTIVITY -->
+<div class="card">
+
+<p class="section-title">LAST DETECTED ACTIVITY</p>
+
+<div class="activity">
+
+<span class="material-icons activity-icon">schedule</span>
+
+<div>
+<p class="label">Most Recent Event</p>
+<h3 id="lastTime">--:--:--</h3>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EVENT LOG -->
+<div class="card">
+
+<p class="section-title">EVENT LOG</p>
+
+<div class="filter">
+
+<select id="monthFilter" onchange="renderLogs()">
+<option value="all">All Months</option>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12">December</option>
+</select>
+
+<select id="yearFilter" onchange="renderLogs()">
+<option value="all">All Years</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+</select>
+
+</div>
+
+<div id="logList"></div>
+
+</div>
+
+
+<!-- SIMULATION PANEL -->
+<div class="card simulation">
+
+<p class="section-title">SENSOR SIMULATION (TESTING)</p>
+
+<div class="sim-buttons">
+
+<button class="btn-safe" onclick="simulate('SAFE')">SAFE</button>
+<button class="btn-low" onclick="simulate('LOW')">VIBRATION</button>
+<button class="btn-alert" onclick="simulate('HIGH')">ALERT</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+<!-- ALERT SOUND -->
+<audio id="alertSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+
+<!-- POPUP NOTIFICATION -->
+<div id="popupNotification" class="popup hidden">
+⚠ Seismic Alert Detected! Strong vibration detected.
+</div>
+
+<script type="module" src="script.js"></script>
+
+</div>
+</body>
+</html>

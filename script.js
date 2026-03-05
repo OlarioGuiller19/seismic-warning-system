@@ -1,4 +1,4 @@
-import { db, collection, addDoc } from "./firebase.js";
+import { db, collection, addDoc, getDocs } from "./firebase.js";
 
 let currentStatus = "SAFE"
 
@@ -9,12 +9,39 @@ let alertEvents = 0
 let events = []
 
 
-/* REQUEST NOTIFICATION PERMISSION */
+/* LOAD EVENTS FROM FIREBASE WHEN PAGE STARTS */
 
-window.onload = function(){
+window.onload = async function(){
 
 if("Notification" in window){
 Notification.requestPermission()
+}
+
+await loadEvents()
+
+}
+
+
+/* LOAD EVENTS FUNCTION */
+
+async function loadEvents(){
+
+try{
+
+const querySnapshot = await getDocs(collection(db,"seismic_events"))
+
+querySnapshot.forEach((doc)=>{
+
+events.unshift(doc.data())
+
+})
+
+renderLogs()
+
+}catch(error){
+
+console.error("Firebase load error:", error)
+
 }
 
 }
@@ -130,6 +157,7 @@ async function logEvent(level){
 
 const now = new Date()
 
+const day = now.getDate()
 const month = now.getMonth() + 1
 const year = now.getFullYear()
 
@@ -137,6 +165,7 @@ const time = now.toLocaleTimeString()
 
 const event = {
 level:level,
+day:day,
 month:month,
 year:year,
 time:time
@@ -155,6 +184,7 @@ try{
 
 await addDoc(collection(db,"seismic_events"),{
 level:level,
+day:day,
 month:month,
 year:year,
 time:time
@@ -177,10 +207,15 @@ const log = document.getElementById("logList")
 
 log.innerHTML = ""
 
+const dayFilter = document.getElementById("dayFilter").value
 const monthFilter = document.getElementById("monthFilter").value
 const yearFilter = document.getElementById("yearFilter").value
 
 events.forEach(e=>{
+
+if(dayFilter !== "all" && e.day != dayFilter){
+return
+}
 
 if(monthFilter !== "all" && e.month != monthFilter){
 return
